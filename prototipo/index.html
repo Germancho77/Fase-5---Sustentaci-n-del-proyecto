@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="img/icono.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gestión Agrícola - Finca El Porvenir</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Notificación -->
+    <div id="toast" class="toast_box">
+      <i id="toast-icon" class="fa-solid fa-circle-check toast_icon"></i>
+      <div>
+        <p id="toast-title" class="toast_title">Éxito</p>
+        <p id="toast-msg" class="toast_msg">
+          Operación realizada correctamente.
+        </p>
+      </div>
+    </div>
+
+    <div class="app_layout">
+      <!-- Barra lateral -->
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar_header">
+            <div class="sidebar_logo_box">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+              <h1 class="sidebar_title">FINCA EL PORVENIR</h1>
+              <p class="sidebar_subtitle">Socorro, Santander</p>
+            </div>
+          </div>
+          <nav class="sidebar_nav">
+            <button
+              onclick="cambiarPestana('dashboard')"
+              id="nav-dashboard"
+              class="nav_button active"
+            >
+              <i class="fa-solid fa-gauge nav_icon"></i>
+              <span>1. Panel Principal</span>
+            </button>
+            <button
+              onclick="cambiarPestana('collectors')"
+              id="nav-collectors"
+              class="nav_button"
+            >
+              <i class="fa-solid fa-users-gear nav_icon"></i>
+              <span>2. Recolectores</span>
+            </button>
+            <button
+              onclick="cambiarPestana('weighing')"
+              id="nav-weighing"
+              class="nav_button"
+            >
+              <i class="fa-solid fa-weight-scale nav_icon"></i>
+              <span>3. Pesajes y Consumos</span>
+            </button>
+            <button
+              onclick="cambiarPestana('liquidation')"
+              id="nav-liquidation"
+              class="nav_button"
+            >
+              <i class="fa-solid fa-file-invoice-dollar nav_icon"></i>
+              <span>4. Liquidación Sabatina</span>
+            </button>
+            <button
+              onclick="cambiarPestana('lots')"
+              id="nav-lots"
+              class="nav_button"
+            >
+              <i class="fa-solid fa-mountain-sun nav_icon"></i>
+              <span>5. Gestión de Lotes</span>
+            </button>
+            <button
+              onclick="cambiarPestana('reports')"
+              id="nav-reports"
+              class="nav_button"
+            >
+              <i class="fa-solid fa-square-poll-vertical nav_icon"></i>
+              <span>6. Reportes y Consultas</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar_footer">
+          <img
+            src="https://placehold.co/40x40/166534/ffffff?text=AD"
+            alt="Admin"
+            class="admin_avatar"
+          />
+          <div class="admin_info">
+            <p class="admin_name">Administrador Finca</p>
+            <p class="admin_location">Socorro, Santander</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenedor principal -->
+      <div class="main_container">
+        <header class="top_header">
+          <div>
+            <h2 id="titulo-seccion" class="header_title">
+              Módulo 1: Panel Principal
+            </h2>
+            <p id="subtitulo-seccion" class="header_subtitle">
+              Resumen general de cosecha cafetera y control productivo.
+            </p>
+          </div>
+        </header>
+
+        <main class="content_area">
+          <div>
+            <!-- Módulo 1 -->
+            <div id="tab-dashboard" class="tab-content active">
+              <div class="dashboard_grid">
+                <div class="card_box card_box_flex">
+                  <div>
+                    <p class="card_label">Recolectores Activos</p>
+                    <h3 id="stat-collectors" class="card_value_green">0</h3>
+                  </div>
+                  <div class="card_icon_green">
+                    <i class="fa-solid fa-users"></i>
+                  </div>
+                </div>
+                <div class="card_box card_box_flex">
+                  <div>
+                    <p class="card_label">Pesaje Total Semana</p>
+                    <h3 id="stat-weight" class="card_value_blue">0 kg</h3>
+                  </div>
+                  <div class="card_icon_blue">
+                    <i class="fa-solid fa-weight-hanging"></i>
+                  </div>
+                </div>
+                <div class="card_box card_box_flex">
+                  <div>
+                    <p class="card_label">Deducciones Tienda</p>
+                    <h3 id="stat-deductions" class="card_value_red">$ 0</h3>
+                  </div>
+                  <div class="card_icon_red">
+                    <i class="fa-solid fa-store"></i>
+                  </div>
+                </div>
+                <div class="card_box card_box_flex">
+                  <div>
+                    <p class="card_label">Lotes en Producción</p>
+                    <h3 id="stat-lots" class="card_value_success">0</h3>
+                  </div>
+                  <div class="card_icon_green">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Módulo 2 -->
+            <div id="tab-collectors" class="tab-content">
+              <div class="form_stack">
+                <div class="card_box card_box_flex">
+                  <div>
+                    <h3 class="section_title">
+                      Listado de Personal de Recolección
+                    </h3>
+                    <p class="section_desc">
+                      Administre, vincule nuevos recolectores, cambie estado o
+                      elimine registros.
+                    </p>
+                  </div>
+                  <button onclick="abrirModalRecolector()" class="btn_primary">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Registrar Recolector</span>
+                  </button>
+                </div>
+
+                <div class="table_container">
+                  <div class="table_wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Recolector</th>
+                          <th>Identificación</th>
+                          <th>Lote Asignado</th>
+                          <th>Pesaje Acumulado</th>
+                          <th>Estado</th>
+                          <th class="th_right">Acciones de Gestión</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabla-recolectores"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Módulo 3 -->
+            <div id="tab-weighing" class="tab-content">
+              <div class="form_stack">
+                <div class="form_grid">
+                  <div class="card_box">
+                    <h3 class="section_title card_title_spaced">
+                      Registro de Pesaje Diario
+                    </h3>
+                    <p class="section_desc card_desc_spaced">
+                      Acumule kilogramos recolectados por trabajador en campo.
+                    </p>
+                    <form onsubmit="registrarPesaje(event)" class="form_stack">
+                      <div>
+                        <label class="form_label">Recolector</label>
+                        <select
+                          id="select-pesaje-recolector"
+                          required
+                          class="form_input"
+                        ></select>
+                      </div>
+                      <div>
+                        <label class="form_label">Kilogramos (kg)</label>
+                        <input
+                          type="number"
+                          id="input-pesaje-kg"
+                          min="0.5"
+                          step="0.5"
+                          required
+                          placeholder="Ej. 45"
+                          class="form_input"
+                        />
+                      </div>
+                      <button type="submit" class="btn_primary">
+                        Guardar Pesaje
+                      </button>
+                    </form>
+                  </div>
+
+                  <div class="card_box">
+                    <h3 class="section_title card_title_spaced">
+                      Registro de Consumos y Vales
+                    </h3>
+                    <p class="section_desc card_desc_spaced">
+                      Cargue deducciones por tienda interna o alimentación.
+                    </p>
+                    <form onsubmit="registrarConsumo(event)" class="form_stack">
+                      <div>
+                        <label class="form_label">Recolector</label>
+                        <select
+                          id="select-consumo-recolector"
+                          required
+                          class="form_input"
+                        ></select>
+                      </div>
+                      <div>
+                        <label class="form_label">Valor Deducción ($ COP)</label>
+                        <input
+                          type="number"
+                          id="input-consumo-valor"
+                          min="500"
+                          step="500"
+                          required
+                          placeholder="Ej. 15000"
+                          class="form_input"
+                        />
+                      </div>
+                      <button type="submit" class="btn_dark">
+                        Registrar Consumo
+                      </button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="table_container">
+                  <div class="table_box_header">
+                    <h4 class="table_box_title">
+                      Resumen de Movimientos Recientes (Pesajes, Vales y Liquidaciones)
+                    </h4>
+                  </div>
+                  <div class="table_wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Fecha</th>
+                          <th>Recolector</th>
+                          <th>Lote</th>
+                          <th>Tipo de Movimiento</th>
+                          <th class="th_right">Cantidad / Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabla-movimientos"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Módulo 4 -->
+            <div id="tab-liquidation" class="tab-content">
+              <div class="form_stack">
+                <div class="card_box card_box_flex">
+                  <div>
+                    <h3 class="section_title">
+                      Consolidado y Liquidación de Pagos
+                    </h3>
+                    <p class="section_desc">
+                      Autorice pagos netos restando deducciones de tienda a los
+                      devengados y cierre el ciclo semanal.
+                    </p>
+                  </div>
+                  <span class="tariff_badge">Tarifa Base: $1.200 / kg</span>
+                </div>
+
+                <div class="table_container">
+                  <div class="table_wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Recolector</th>
+                          <th>Total KG / Bruto</th>
+                          <th>Deducciones</th>
+                          <th>Neto a Pagar</th>
+                          <th>Estado</th>
+                          <th class="th_right">Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabla-liquidaciones"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Módulo 5 -->
+            <div id="tab-lots" class="tab-content">
+              <div class="form_stack">
+                <div class="card_box card_box_flex">
+                  <div>
+                    <h3 class="section_title">
+                      Control de Lotes Agrícolas y Variedades
+                    </h3>
+                    <p class="section_desc">
+                      Administre variedades, hectáreas, estados de producción y
+                      eliminación de lotes.
+                    </p>
+                  </div>
+                  <button onclick="abrirModalLote()" class="btn_primary">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Registrar Nuevo Lote</span>
+                  </button>
+                </div>
+
+                <div id="contenedor-tarjetas-lotes" class="lot_grid"></div>
+              </div>
+            </div>
+
+            <!-- Módulo 6 -->
+            <div id="tab-reports" class="tab-content">
+              <div class="report_section_card">
+                <div class="report_header_flex">
+                  <div>
+                    <h3 class="section_title">
+                      Centro de Analítica y Estadísticas Globales
+                    </h3>
+                    <p class="section_desc">
+                      Métricas consolidadas de la cosecha, respaldo de pruebas y
+                      exportación en tiempo real.
+                    </p>
+                  </div>
+                  <div class="report_actions_group">
+                    <button onclick="exportarDatosJSON()" class="btn_warning">
+                      <i class="fa-solid fa-file-code"></i>
+                      <span>Exportar JSON</span>
+                    </button>
+                    <button
+                      onclick="restablecerDatosDemo()"
+                      class="btn_danger"
+                    >
+                      <i class="fa-solid fa-rotate-left"></i>
+                      <span>Restaurar Demo</span>
+                    </button>
+                    <button onclick="exportarReportePDF()" class="btn_dark">
+                      <i class="fa-solid fa-file-pdf pdf_icon"></i>
+                      <span>Exportar Reporte Mes (PDF)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="report_grid">
+                  <div class="report_card">
+                    <p class="report_card_label">
+                      Promedio Recolección / Trabajador Activo
+                    </p>
+                    <h4 id="reporte-promedio" class="report_card_value_main">
+                      0 kg
+                    </h4>
+                  </div>
+                  <div class="report_card">
+                    <p class="report_card_label">Total Consumos Registrados</p>
+                    <h4 id="reporte-consumos" class="report_card_value_red">
+                      $ 0
+                    </h4>
+                  </div>
+                  <div class="report_card">
+                    <p class="report_card_label">Nivel de Maduración</p>
+                    <h4 class="report_card_value_green">TRL 5</h4>
+                  </div>
+                </div>
+
+                <div class="chart_section_divider">
+                  <h4 class="chart_section_title">
+                    <i class="fa-solid fa-chart-column chart_icon_cyan"></i>
+                    <span>Distribución de Producción por Lote</span>
+                  </h4>
+                  <div id="contenedor-grafica" class="chart_container"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="app_footer">
+            <p class="footer_text">
+              Todos los derechos reservados &copy; 2026 | Fase 5 - Sustentacion del Proyecto | German Duarte, Marcela Rangel, Manuel Villamizar
+            </p>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal recolector -->
+    <div id="modal-recolector" class="modal_overlay hidden">
+      <div class="modal_content">
+        <h3 class="modal_title">Registrar Nuevo Recolector</h3>
+        <form onsubmit="guardarRecolector(event)" class="form_stack">
+          <input
+            type="text"
+            id="input-nombre-recolector"
+            required
+            placeholder="Nombre completo"
+            class="form_input"
+          />
+          <input
+            type="text"
+            id="input-cedula-recolector"
+            required
+            placeholder="Cédula / Identificación"
+            class="form_input"
+          />
+          <select id="select-modal-lote" class="form_input"></select>
+          <div class="modal_footer">
+            <button
+              type="button"
+              onclick="cerrarModalRecolector()"
+              class="modal_cancel_btn"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn_primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal lote -->
+    <div id="modal-lote" class="modal_overlay hidden">
+      <div class="modal_content">
+        <h3 class="modal_title">Registrar Nuevo Lote Agrícola</h3>
+        <form onsubmit="guardarLote(event)" class="form_stack">
+          <input
+            type="text"
+            id="input-nombre-lote"
+            required
+            placeholder="Nombre del lote (Ej. Lote 4 - El Danubio)"
+            class="form_input"
+          />
+          <input
+            type="text"
+            id="input-variedad-lote"
+            required
+            placeholder="Variedad de Café (Ej. Castillo / Arábiga)"
+            class="form_input"
+          />
+          <input
+            type="number"
+            id="input-hectareas-lote"
+            step="0.1"
+            min="0.1"
+            required
+            placeholder="Hectáreas"
+            class="form_input"
+          />
+          <div class="modal_footer">
+            <button
+              type="button"
+              onclick="cerrarModalLote()"
+              class="modal_cancel_btn"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn_primary">Guardar Lote</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
